@@ -4,6 +4,7 @@
  * Namn: Sussan Castro Vivanco
  */
 const searchForm = document.querySelector("#searchform");
+const searchInput = document.querySelector ("#search");
 
 
 
@@ -11,7 +12,14 @@ const searchForm = document.querySelector("#searchform");
 
 searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
-    console.log("Formuläret har skickats!");
+    const searchWord = searchInput.value;
+    console.log(searchWord);
+    
+    if (searchWord.trim() === "") {
+        console.log("Ange en sökfras!");
+        return;
+        
+    }
     
 });
 
