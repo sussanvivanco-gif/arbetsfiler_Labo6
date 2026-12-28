@@ -3,6 +3,8 @@
  * Laboration 6 - Receptsökaren
  * Namn: Sussan Castro Vivanco
  */
+
+//Hämtar HTML-element som avänds i receptsökaren
 const searchForm = document.querySelector("#searchform");
 const searchInput = document.querySelector ("#search");
 const errorMessage = document.querySelector("#error");
@@ -10,7 +12,7 @@ const errorMessage = document.querySelector("#error");
 const recipeSection = document.querySelector ("#recipe");
 const messageSection = document.querySelector ("#message");
 
-
+//Kontrollerar att ett sökord angetts och sökformulär.
 searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
     const searchWord = searchInput.value;  
@@ -27,6 +29,7 @@ searchForm.addEventListener("submit", function(event) {
     
 });
 
+//Hämtar recept från API och felhantering.
 async function fetchRecepie(searchWord) {
     try {
         const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchWord}`);
@@ -39,6 +42,7 @@ async function fetchRecepie(searchWord) {
 
     const data = await response.json();
 
+//Att rsökningen gav nåv något recept
     if (data.recipes.length === 0) {
         recipeSection.innerHTML = "";
         messageSection.textContent = "Inget recept hittades, skriv ett annat sökord.";
@@ -48,8 +52,21 @@ async function fetchRecepie(searchWord) {
 
 
     const recipe = data.recipes[0];
+    displayRecipe(recipe);
+  
     
-    recipeSection.innerHTML ="";
+    } catch (error){
+        recipeSection.innerHTML = "";
+        messageSection.textContent = "Ett fel uppstod när receptet skulle hämtas";
+        console.error(error);
+    }
+
+}
+
+//Tar emot receptet och visar på webbsida
+
+function displayRecipe(recipe) {
+        recipeSection.innerHTML ="";
     
 
     const article = document.createElement("article");
@@ -62,7 +79,7 @@ async function fetchRecepie(searchWord) {
     recipeImage.src = recipe.image;
     recipeImage.alt = recipe.name;
 
-    //Skapar en div för receptinforationen
+    //Skapar en div för receptinformationen
     const recipeInfo = document.createElement("div");
     recipeInfo.classList.add("recipe-info");
 
@@ -77,6 +94,7 @@ async function fetchRecepie(searchWord) {
     article.appendChild(recipeImage);
     article.appendChild(recipeInfo);
 
+//Punktlista 
     const ingredientsHeading = document.createElement ("h4");
     ingredientsHeading.textContent = "Ingredienser";
 
@@ -90,7 +108,8 @@ async function fetchRecepie(searchWord) {
 
     article.appendChild(ingredientsHeading);
     article.appendChild(ingredientsList);
-
+    
+//Numrerad lista
     const instructionsHeading = document.createElement("h4");
     instructionsHeading.textContent = "Instruktioner";
 
@@ -105,12 +124,5 @@ async function fetchRecepie(searchWord) {
     article.appendChild(instructionsHeading);
     article.appendChild(instructionsList);
 
-    recipeSection.appendChild(article);  
-    
-    } catch (error){
-        recipeSection.innerHTML = "";
-        messageSection.textContent = "Ettfel uppstod när receptet skulle hämtas";
-        console.error(error);
-    }
-
+    recipeSection.appendChild(article);
 }
