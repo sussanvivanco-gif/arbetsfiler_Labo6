@@ -30,7 +30,15 @@ searchForm.addEventListener("submit", function(event) {
 });
 
 async function fetchRecepie(searchWord) {
-    const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchWord}`);
+    try {
+        const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchWord}`);
+
+    if (response.ok === false) {
+        recipeSection.innerHTML ="";
+        messageSection.textContent = "Kunde inte hämta receptet från servern."
+        return;
+    }
+
     const data = await response.json();
 
     if (data.recipes.length === 0) {
@@ -39,7 +47,7 @@ async function fetchRecepie(searchWord) {
         return;
     }
         messageSection.textContent = "";
-        
+
     console.log(data.recipes[0]);
 
     const recipe = data.recipes[0];
@@ -101,5 +109,12 @@ async function fetchRecepie(searchWord) {
     article.appendChild(instructionsHeading);
     article.appendChild(instructionsList);
 
-    recipeSection.appendChild(article);    
+    recipeSection.appendChild(article);  
+    
+    } catch (error){
+        recipeSection.innerHTML = "";
+        messageSection.textContent = "Ettfel uppstod när receptet skulle hämtas";
+        console.error(error);
+    }
+
 }
