@@ -60,10 +60,16 @@ async function fetchRecepie(searchWord) {
     article.appendChild(recipeImage);
     article.appendChild(recipeInfo);
 
-    const ingredientsHeading = document.createEkeemnt ("h4");
+    const ingredientsHeading = document.createElement ("h4");
     ingredientsHeading.textContent = "Ingredienser";
 
     const ingredientsList =document.createElement("ul");
+
+    recipe.ingredients.forEach(function(ingredient) {
+        const listItem =document.createElement("li");
+        listItem.textContent =ingredient;
+        ingredientsList.appendChild(listItem);
+    });
 
     article.appendChild(ingredientsHeading);
     article.appendChild(ingredientsList);
