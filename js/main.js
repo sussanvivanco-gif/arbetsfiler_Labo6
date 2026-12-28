@@ -5,7 +5,9 @@
  */
 const searchForm = document.querySelector("#searchform");
 const searchInput = document.querySelector ("#search");
-const errorMessage = document.querySelector("#error")
+const errorMessage = document.querySelector("#error");
+
+const recipeSection = document.querySelector ("#recipe")
 
 
 searchForm.addEventListener("submit", function(event) {
@@ -19,8 +21,9 @@ searchForm.addEventListener("submit", function(event) {
     }
     
     errorMessage.textContent = "";
-    
+
     fetchRecepie(searchWord);
+    
 });
 
 async function fetchRecepie(searchWord) {
@@ -28,5 +31,15 @@ async function fetchRecepie(searchWord) {
     const data = await response.json();
 
     console.log(data.recipes[0]);
+
+    const recipe = data.recipes[0];
+    const article = document.createElement("article");
+    const heading = document.createElement("h3");
+
+
+    heading.textContent = recipe.name;
+
+    article.appendChild(heading);
+    recipeSection.appendChild(article);
     
 }
