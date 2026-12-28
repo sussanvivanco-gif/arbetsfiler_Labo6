@@ -38,6 +38,10 @@ async function fetchRecepie(searchWord) {
 
 
     heading.textContent = recipe.name;
+    const recipeImage = document.createElement("img");
+
+    recipeImage.src = recipe.image;
+    recipeImage.alt = recipe.name;
 
     //Skapar en div för receptinforationen
     const recipeInfo = document.createElement("div");
@@ -51,6 +55,7 @@ async function fetchRecepie(searchWord) {
     `;
 
     article.appendChild(heading);
+    article.appendChild(recipeImage);
     article.appendChild(recipeInfo);
     recipeSection.appendChild(article);    
 }
