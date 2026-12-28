@@ -39,7 +39,18 @@ async function fetchRecepie(searchWord) {
 
     heading.textContent = recipe.name;
 
+    //Skapar en div för receptinforationen
+    const recipeInfo = document.createElement("div");
+    recipeInfo.classList.add("recipe-info)");
+
+    recipeInfo.innerHTML = `
+        <p><strong>Antal portioner:</strong> ${recipe.servings}</p>
+        <p><strong>Förberedelsetid:</strong> ${recipe.prepTimeMinutes} min.</p>
+        <p><strong>Tillagningstid:</strong> ${recipe.cookTimeMinutes} min.</p>
+        <p><strong>Svårighetsgrad:</strong> ${recipe.difficulty}</p>
+    `;
+
     article.appendChild(heading);
-    recipeSection.appendChild(article);
-    
+    article.appendChild(recipeInfo);
+    recipeSection.appendChild(article);    
 }
