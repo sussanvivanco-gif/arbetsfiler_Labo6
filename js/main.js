@@ -54,8 +54,19 @@ async function fetchRecepie(searchWord) {
         <p><strong>Svårighetsgrad:</strong> ${recipe.difficulty}</p>
     `;
 
+
+
     article.appendChild(heading);
     article.appendChild(recipeImage);
     article.appendChild(recipeInfo);
+
+    const ingredientsHeading = document.createEkeemnt ("h4");
+    ingredientsHeading.textContent = "Ingredienser";
+
+    const ingredientsList =document.createElement("ul");
+
+    article.appendChild(ingredientsHeading);
+    article.appendChild(ingredientsList);
+
     recipeSection.appendChild(article);    
 }
