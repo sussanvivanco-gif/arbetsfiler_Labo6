@@ -36,7 +36,7 @@ async function fetchRecepie(searchWord) {
 
     if (response.ok === false) {
         recipeSection.innerHTML ="";
-        messageSection.textContent = "Kunde inte hämta receptet från servern."
+        messageSection.textContent = "Kunde inte hämta receptet från servern.";
         return;
     }
 
@@ -57,7 +57,7 @@ async function fetchRecepie(searchWord) {
     
     } catch (error){
         recipeSection.innerHTML = "";
-        messageSection.textContent = "Ett fel uppstod när receptet skulle hämtas";
+        messageSection.textContent = "Ett fel uppstod när receptet skulle hämtas.";
         console.error(error);
     }
 
@@ -108,7 +108,7 @@ function displayRecipe(recipe) {
 
     article.appendChild(ingredientsHeading);
     article.appendChild(ingredientsList);
-    
+
 //Numrerad lista
     const instructionsHeading = document.createElement("h4");
     instructionsHeading.textContent = "Instruktioner";
