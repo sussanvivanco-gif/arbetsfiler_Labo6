@@ -83,8 +83,8 @@ async function fetchRecepie(searchWord) {
         instructionsList.appendChild(listItem);
     });
 
-    article.appendChild(ingredientsHeading);
-    article.appendChild(ingredientsList);
+    article.appendChild(instructionsHeading);
+    article.appendChild(instructionsList);
 
     recipeSection.appendChild(article);    
 }
