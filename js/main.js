@@ -19,12 +19,14 @@ searchForm.addEventListener("submit", function(event) {
     }
     
     errorMessage.textContent = "";
+    
+    fetchRecepie(searchWord);
 });
 
 async function fetchRecepie(searchWord) {
-    const response = await fetch(`https://dummyjson.com/docs/recipes/search?q=${SearchWord}`)
+    const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchWord}`);
     const data = await response.json();
 
-    console.log(data)
+    console.log(data.recipes[0]);
     
 }
