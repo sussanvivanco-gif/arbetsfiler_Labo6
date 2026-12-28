@@ -33,6 +33,9 @@ async function fetchRecepie(searchWord) {
     console.log(data.recipes[0]);
 
     const recipe = data.recipes[0];
+    
+    recipeSection.innerHTML ="";
+
     const article = document.createElement("article");
     const heading = document.createElement("h3");
 
