@@ -13,9 +13,7 @@ const messageSection = document.querySelector ("#message");
 
 searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
-    const searchWord = searchInput.value;
-    console.log("sökord", searchWord);
-    
+    const searchWord = searchInput.value;  
     
     
     if (searchWord.trim() === "") {
@@ -48,12 +46,10 @@ async function fetchRecepie(searchWord) {
     }
         messageSection.textContent = "";
 
-    console.log(data.recipes[0]);
 
     const recipe = data.recipes[0];
     
     recipeSection.innerHTML ="";
-    console.log("Tidigare recpet borttaget");
     
 
     const article = document.createElement("article");
