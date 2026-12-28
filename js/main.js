@@ -38,7 +38,8 @@ async function fetchRecepie(searchWord) {
         messageSection.textContent = "Inget recept hittades, skriv ett annat sökord.";
         return;
     }
-
+        messageSection.textContent = "";
+        
     console.log(data.recipes[0]);
 
     const recipe = data.recipes[0];
