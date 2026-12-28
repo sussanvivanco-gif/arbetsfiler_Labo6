@@ -45,7 +45,7 @@ async function fetchRecepie(searchWord) {
 
     //Skapar en div för receptinforationen
     const recipeInfo = document.createElement("div");
-    recipeInfo.classList.add("recipe-info)");
+    recipeInfo.classList.add("recipe-info");
 
     recipeInfo.innerHTML = `
         <p><strong>Antal portioner:</strong> ${recipe.servings}</p>
@@ -54,8 +54,6 @@ async function fetchRecepie(searchWord) {
         <p><strong>Svårighetsgrad:</strong> ${recipe.difficulty}</p>
     `;
 
-
-
     article.appendChild(heading);
     article.appendChild(recipeImage);
     article.appendChild(recipeInfo);
@@ -63,12 +61,26 @@ async function fetchRecepie(searchWord) {
     const ingredientsHeading = document.createElement ("h4");
     ingredientsHeading.textContent = "Ingredienser";
 
-    const ingredientsList =document.createElement("ul");
+    const ingredientsList = document.createElement("ul");
 
     recipe.ingredients.forEach(function(ingredient) {
-        const listItem =document.createElement("li");
+        const listItem = document.createElement("li");
         listItem.textContent =ingredient;
         ingredientsList.appendChild(listItem);
+    });
+
+    article.appendChild(ingredientsHeading);
+    article.appendChild(ingredientsList);
+
+    const instructionsHeading = document.createElement("h4");
+    instructionsHeading.textContent = "Instruktioner";
+
+    const instructionsList =document.createElement("ol");
+
+    recipe.instructions.forEach(function(instruction) {
+        const listItem =document.createElement("li");
+        listItem.textContent = instruction;
+        instructionsList.appendChild(listItem);
     });
 
     article.appendChild(ingredientsHeading);
