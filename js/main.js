@@ -6,17 +6,17 @@
 const searchForm = document.querySelector("#searchform");
 const searchInput = document.querySelector ("#search");
 
-
+const errorMessage = document.querySelector("#error")
 
 
 
 searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
     const searchWord = searchInput.value;
-    console.log(searchWord);
+    
     
     if (searchWord.trim() === "") {
-        console.log("Ange en sökfras!");
+        errorMessage.textContent = "Ange en sökfras!";
         return;
         
     }
