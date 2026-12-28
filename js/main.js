@@ -7,7 +7,8 @@ const searchForm = document.querySelector("#searchform");
 const searchInput = document.querySelector ("#search");
 const errorMessage = document.querySelector("#error");
 
-const recipeSection = document.querySelector ("#recipe")
+const recipeSection = document.querySelector ("#recipe");
+const messageSection = document.querySelector ("#message");
 
 
 searchForm.addEventListener("submit", function(event) {
@@ -31,6 +32,12 @@ searchForm.addEventListener("submit", function(event) {
 async function fetchRecepie(searchWord) {
     const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchWord}`);
     const data = await response.json();
+
+    if (data.recipes.length === 0) {
+        recipeSection.innerHTML = "";
+        messageSection.textContent = "Inget recept hittades, skriv ett annat sökord.";
+        return;
+    }
 
     console.log(data.recipes[0]);
 
